@@ -217,6 +217,72 @@ main {
   padding-bottom: 4rem;
 }
 
+/* Model hero: two large photos side by side, minimal copy */
+.hero.hero-model {
+  position: relative;
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+}
+
+.hero-model-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--background);
+}
+
+.hero-model-media img {
+  display: block;
+  width: 100%;
+  height: 78vh;
+  min-height: 540px;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.hero-model-copy {
+  position: absolute;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(1.5rem, 5vh, 3.5rem);
+  max-width: 420px;
+  color: var(--text);
+}
+
+.hero-model-copy h1 {
+  margin: 0 0 0.6rem;
+}
+
+.hero-model-copy p {
+  margin: 0 0 1.4rem;
+  color: var(--text);
+  font-size: 1.02rem;
+}
+
+.hero-model-copy .button {
+  min-height: 50px;
+}
+
+@media (max-width: 680px) {
+  .hero-model-media {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-model-media img {
+    height: 62vh;
+    min-height: 420px;
+  }
+
+  .hero-model-copy {
+    position: static;
+    max-width: none;
+    padding: 1.75rem 1.25rem 2.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
 .eyebrow {
   margin: 0 0 0.9rem;
   color: var(--muted);

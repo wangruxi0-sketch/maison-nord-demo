@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductVisual } from "@/components/ProductVisual";
-import { QuickAddButton } from "@/components/QuickAddButton";
-import { categories, formatPrice, getProduct, products } from "@/lib/products";
+import { categories, getProduct, products } from "@/lib/products";
 
-// v2 纯白改版：以高端极简版（版式 1）为骨架，
-// 畅销区借促销版（版式 2）的评分 + 快速加购，
-// 页面下半部分借内容版（版式 3）的 Journal + 评价。
-// 全站纯白底、黑字、灰线，不再用奶油米色和深绿面板。
+// 纯白极简：首页开头两张大模特图打头（模特手持编织手提篮），
+// 文字极少，大图卖感觉、下面白底小图卖产品。
+// 畅销区带评分 + 快速加购，页面下半部分是 Journal + 评价。
+// 全站纯白底、黑字、灰线，不用奶油米色和深绿面板。
 
 const categoryCopy: Record<string, { copy: string; handle: string }> = {
   Storage: {
@@ -70,60 +69,36 @@ const reviews = [
 ];
 
 export default function HomePage() {
-  const featured = getProduct("linen-storage-box") ?? products[0];
-  const heroSide = [
-    getProduct("stoneware-vase") ?? products[1],
-    getProduct("beech-serving-board") ?? products[4],
-  ];
   const featuredProducts = products.slice(0, 4);
   const bestsellers = products.filter((product) => product.badge === "Bestseller");
   const storyProduct = getProduct("cotton-rope-basket") ?? products[3];
 
   return (
     <>
-      <section className="hero">
-        <div>
-          <p className="eyebrow">European home goods · Demo store</p>
-          <h1>Small objects, calmer rooms.</h1>
-          <p className="lead">
-            Thoughtfully made storage, desk and kitchen pieces for quieter, more
-            considered everyday living. A practice storefront for learning how an
-            independent European shop is built.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/products">
-              Shop the collection
-            </Link>
-            <Link className="hero-link" href="/products?category=Storage">
-              Explore storage
-            </Link>
-          </div>
-          <ul className="hero-trust">
-            <li>Free EU shipping over €75</li>
-            <li>30-day returns</li>
-            <li>Prices include VAT</li>
-          </ul>
+      <section className="hero hero-model" aria-labelledby="hero-heading">
+        <div className="hero-model-media">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-basket-left.svg"
+            alt="Model in a white shirt carrying a woven hand basket"
+            width={1024}
+            height={1536}
+            fetchPriority="high"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-basket-right.svg"
+            alt="Model in black clothing carrying a woven hand basket"
+            width={1024}
+            height={1536}
+          />
         </div>
-        <div className="hero-visual">
-          <div className="hero-collage" aria-hidden="true">
-            <div className="hero-collage-main">
-              <ProductVisual product={featured} large />
-            </div>
-            {heroSide.map((product) => (
-              <ProductVisual key={product.handle} product={product} />
-            ))}
-          </div>
-          <div className="hero-tag">
-            <div>
-              <p>
-                <Link href={`/products/${featured.handle}`}>{featured.name}</Link>
-              </p>
-              <p className="hero-tag-meta">
-                {featured.variants[0]} · {formatPrice(featured.price)} · In stock
-              </p>
-            </div>
-            <QuickAddButton product={featured} compact />
-          </div>
+        <div className="hero-model-copy">
+          <h1 id="hero-heading">Carry Lightly</h1>
+          <p>Handwoven baskets for everyday living.</p>
+          <Link className="button button-primary" href="/products?category=Storage">
+            Shop baskets
+          </Link>
         </div>
       </section>
 

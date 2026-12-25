@@ -36,7 +36,7 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 126,
     badge: "Bestseller",
-    image: "images/Linen Storage Box.webp",
+    image: "/images/Linen%20Storage%20Box.webp",
     hue: 96,
     shape: "box",
   },
