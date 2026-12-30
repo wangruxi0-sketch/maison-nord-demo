@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCart } from "./CartProvider";
 
 export function Header() {
-  const { count } = useCart();
+  const { count, openDrawer } = useCart();
 
   return (
     <header className="site-header">
@@ -32,12 +32,18 @@ export function Header() {
               Search
             </button>
           </form>
-          <Link className="cart-link" href="/cart" aria-label={`Cart, ${count} items`}>
+          <button
+            type="button"
+            className="cart-link"
+            aria-label={`Open cart, ${count} items`}
+            aria-haspopup="dialog"
+            onClick={openDrawer}
+          >
             Cart{" "}
             <span className="cart-count" aria-live="polite">
               {count}
             </span>
-          </Link>
+          </button>
         </div>
       </div>
     </header>

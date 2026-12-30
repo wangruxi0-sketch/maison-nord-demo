@@ -1,14 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Product } from "@/lib/products";
 import { useCart } from "./CartProvider";
 
 export function ProductPurchase({ product }: { product: Product }) {
-  const { addItem } = useCart();
+  const { addItem, openDrawer } = useCart();
   const [variant, setVariant] = useState(product.variants[0]);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   return (
     <form
@@ -18,7 +26,10 @@ export function ProductPurchase({ product }: { product: Product }) {
       onSubmit={(event) => {
         event.preventDefault();
         addItem(product.handle, variant, quantity);
+        openDrawer();
         setAdded(true);
+        if (timer.current) clearTimeout(timer.current);
+        timer.current = setTimeout(() => setAdded(false), 1800);
       }}
     >
       <fieldset>
@@ -64,7 +75,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         value={product.handle}
         disabled={product.stock === 0}
       >
-        Add to cart
+        {added ? "✓ Added" : "Add to cart"}
       </button>
       {added && (
         <p className="success-message" role="status">

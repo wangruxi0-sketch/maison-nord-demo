@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { getProduct } from "@/lib/products";
 
 export type CartItem = {
@@ -17,6 +24,9 @@ type CartContextValue = {
   updateQuantity: (handle: string, variant: string, quantity: number) => void;
   removeItem: (handle: string, variant: string) => void;
   clearCart: () => void;
+  isDrawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -25,6 +35,9 @@ const storageKey = "maison-nord-cart";
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
 
   useEffect(() => {
     try {
@@ -87,8 +100,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       clearCart() {
         setItems([]);
       },
+      isDrawerOpen,
+      openDrawer,
+      closeDrawer,
     };
-  }, [items]);
+  }, [items, isDrawerOpen, openDrawer, closeDrawer]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
