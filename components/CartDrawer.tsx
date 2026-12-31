@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { formatPrice, getProduct } from "@/lib/products";
 import { useCart } from "./CartProvider";
+import { MoneyFlow } from "./MoneyFlow";
 import { ProductVisual } from "./ProductVisual";
 
 // 右侧购物车抽屉：加购后自动滑出，不打断逛店；
@@ -136,9 +137,14 @@ export function CartDrawer() {
               <>
                 <div className="cart-drawer-shipping">
                   <p role="status">
-                    {remaining > 0
-                      ? `Add ${formatPrice(remaining)} more for free EU shipping`
-                      : "You have free EU shipping"}
+                    {remaining > 0 ? (
+                      <>
+                        Add <MoneyFlow value={remaining} /> more for free EU
+                        shipping
+                      </>
+                    ) : (
+                      "You have free EU shipping"
+                    )}
                   </p>
                   <div
                     className="cart-drawer-progress"
@@ -220,7 +226,7 @@ export function CartDrawer() {
                           </div>
                         </div>
                         <strong>
-                          {formatPrice(product.price * item.quantity)}
+                          <MoneyFlow value={product.price * item.quantity} />
                         </strong>
                       </li>
                     );
@@ -231,15 +237,25 @@ export function CartDrawer() {
                   <dl className="cart-drawer-summary">
                     <div>
                       <dt>Subtotal</dt>
-                      <dd>{formatPrice(subtotal)}</dd>
+                      <dd>
+                        <MoneyFlow value={subtotal} />
+                      </dd>
                     </div>
                     <div>
                       <dt>EU shipping</dt>
-                      <dd>{shipping === 0 ? "Free" : formatPrice(shipping)}</dd>
+                      <dd>
+                        {shipping === 0 ? (
+                          "Free"
+                        ) : (
+                          <MoneyFlow value={shipping} />
+                        )}
+                      </dd>
                     </div>
                     <div className="summary-total">
                       <dt>Total</dt>
-                      <dd>{formatPrice(subtotal + shipping)}</dd>
+                      <dd>
+                        <MoneyFlow value={subtotal + shipping} />
+                      </dd>
                     </div>
                   </dl>
                   <p className="cart-drawer-note">

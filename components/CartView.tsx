@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { formatPrice, getProduct } from "@/lib/products";
 import { useCart } from "./CartProvider";
+import { MoneyFlow } from "./MoneyFlow";
 import { ProductVisual } from "./ProductVisual";
 
 export function CartView() {
@@ -65,7 +66,9 @@ export function CartView() {
                     </button>
                   </div>
                 </div>
-                <strong>{formatPrice(product.price * item.quantity)}</strong>
+                <strong>
+                  <MoneyFlow value={product.price * item.quantity} />
+                </strong>
               </li>
             );
           })}
@@ -77,15 +80,19 @@ export function CartView() {
         <dl>
           <div>
             <dt>Subtotal</dt>
-            <dd>{formatPrice(subtotal)}</dd>
+            <dd>
+              <MoneyFlow value={subtotal} />
+            </dd>
           </div>
           <div>
             <dt>EU shipping</dt>
-            <dd>{shipping === 0 ? "Free" : formatPrice(shipping)}</dd>
+            <dd>{shipping === 0 ? "Free" : <MoneyFlow value={shipping} />}</dd>
           </div>
           <div className="summary-total">
             <dt>Total</dt>
-            <dd>{formatPrice(subtotal + shipping)}</dd>
+            <dd>
+              <MoneyFlow value={subtotal + shipping} />
+            </dd>
           </div>
         </dl>
         <p>VAT included. Demo checkout only, no real payment is taken.</p>
